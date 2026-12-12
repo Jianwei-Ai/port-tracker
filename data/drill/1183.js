@@ -1,0 +1,1 @@
+window.PT_DRILL=window.PT_DRILL||{};window.PT_DRILL["1183"]={"countries_exp":{"period":"Year to date, Jan\u2013Oct 2026 vs Jan\u2013Oct 2025","_tot_6021":2585.0,"6021":[{"hs4":"6307","name":"Made-up articles of textile materials nesoi","v12":2585.0,"yoy":null}]}};

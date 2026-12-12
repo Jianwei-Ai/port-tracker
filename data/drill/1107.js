@@ -1,0 +1,1 @@
+window.PT_DRILL=window.PT_DRILL||{};window.PT_DRILL["1107"]={"countries_imp":{"period":"Year to date, Jan\u2013Oct 2026 vs Jan\u2013Oct 2025","_tot_5880":3907230.0,"5880":[{"hs4":"2618","name":"Granulated slag fr iron or steel manufacture","v12":3907230.0,"yoy":-0.36560097042562634}]}};

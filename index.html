@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Port Trade Tracker: trade and tariffs at every US customs port</title>
+<meta name="description" content="Monthly trade, calculated duties and estimated effective tariff rates for every US customs port, with weekly vessel activity. Cornell University, Dyson School.">
+<meta property="og:title" content="US Port Trade Tracker">
+<meta property="og:description" content="Trade and tariffs at every US customs port, updated daily from Census, IMF PortWatch and BTS data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jianwei-ai.github.io/port-tracker/">
+<meta name="twitter:card" content="summary">
+<!-- app-install: lets visitors add the tracker to a phone's home screen (scripts/build_single_file.py strips this block) -->
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13294b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Port Tracker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- /app-install -->
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">⚓</span>
+    <div>
+      <div class="title">US Port Trade Tracker</div>
+      <div class="sub org">Cornell University · Dyson School of Applied Economics and Management</div>
+      <div class="sub" id="freshness">Loading…</div>
+    </div>
+  </div>
+  <nav id="nav">
+    <a href="#/" data-tab="overview">Overview</a>
+    <a href="#/ports" data-tab="ports">All ports</a>
+    <a href="#/tariffs" data-tab="tariffs">Tariff burden</a>
+    <a href="#/weekly" data-tab="weekly">Weekly vessels</a>
+    <a href="#/chokepoints" data-tab="chokepoints">Chokepoints</a>
+    <a href="#/states" data-tab="states">Exports by state</a>
+    <a href="#/about" data-tab="about">How to read this</a>
+    <a href="#/contact" data-tab="contact">Contact</a>
+  </nav>
+  <div class="search">
+    <input id="portSearch" list="portList" placeholder="Find a port (e.g. Santa Teresa, 2408)" autocomplete="off">
+    <datalist id="portList"></datalist>
+  </div>
+  <button id="themeBtn" class="ghost" title="Toggle dark mode">◐</button>
+</header>
+<main id="app"></main>
+<footer>
+  <section class="cites" id="citeBlock" aria-label="Suggested citations"></section>
+  <div class="foot-brand">
+    <a class="brandmark" href="https://dyson.cornell.edu/" target="_blank" rel="noopener">
+      <img src="assets/cornell-dyson-logo.svg" alt="Cornell University, Charles H. Dyson School of Applied Economics and Management" onerror="this.remove()">
+      <span class="lockup"><b>Cornell University</b><span>Charles H. Dyson School of Applied Economics and Management</span></span>
+    </a>
+    <div class="foot-text">
+      <div>Data: U.S. Census Bureau · IMF PortWatch · U.S. Bureau of Transportation Statistics. Figures marked as estimates are this tracker's own calculations. Not an official statistic; not affiliated with Census, CBP, BTS or the IMF.</div>
+      <div>© 2026 Jianwei Ai and Wendong Zhang, Cornell University · Data and charts CC BY 4.0 · <a href="#/about">How to read this</a> · <a href="#/contact">Contact</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/basemap.js"></script>
+<script>
+  window.PT_ROOT = "";  // folder holding data/ relative to this page; "../" when this front end runs in a v2/ subfolder
+  window.PT_PORTS = {};
+  // Country labels: show "China" as "China (Mainland)" to separate it from Hong Kong, Macau and Taiwan
+  window.PT_CTY = function (n) { return n === "China" ? "China (Mainland)" : n; };
+  window.PT_RELABEL = function (o) {
+    if (!o || typeof o !== "object") return o;
+    for (const k in o) { const v = o[k];
+      if (typeof v === "string" && (k === "name" || k === "top_partner")) o[k] = window.PT_CTY(v);
+      else if (v && typeof v === "object") window.PT_RELABEL(v); }
+    return o; };
+  window.PT_PORT = function (code, d) { window.PT_PORTS[code] = window.PT_RELABEL(d); };
+</script>
+<script src="data/summary.js"></script>
+<script src="data/geo_extra.js"></script>
+<script src="data/alerts.js"></script>
+<script src="app.js"></script>
+<!-- app-install -->
+<script>
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1"))
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+<!-- /app-install -->
+</body>
+</html>
