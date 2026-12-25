@@ -1,0 +1,1 @@
+window.PT_DRILL=window.PT_DRILL||{};window.PT_DRILL["1681"]={"countries_exp":{"period":"Year to date, Jan\u2013Oct 2026 vs Jan\u2013Oct 2025","_tot_1220":3786.0,"1220":[{"hs4":"8413","name":"Pumps for liquids; liquid elevators; parts thereof","v12":3786.0,"yoy":null}]}};
