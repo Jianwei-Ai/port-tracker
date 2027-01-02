@@ -1,0 +1,1 @@
+window.PT_DRILL=window.PT_DRILL||{};window.PT_DRILL["3842"]={"countries_exp":{"period":"Year to date, Jan\u2013Oct 2026 vs Jan\u2013Oct 2025","_tot_1220":163812.0,"1220":[{"hs4":"2517","name":"Pebbles, gravel etc; macadam of slag, dross etc.","v12":128828.0,"yoy":null},{"hs4":"8530","name":"Electric signal, safety or traffic control equip","v12":34984.0,"yoy":null}]}};

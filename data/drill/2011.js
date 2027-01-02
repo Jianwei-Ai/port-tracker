@@ -1,0 +1,1 @@
+window.PT_DRILL=window.PT_DRILL||{};window.PT_DRILL["2011"]={"countries_exp":{"period":"Year to date, Jan\u2013Oct 2026 vs Jan\u2013Oct 2025","_tot_2230":30720.0,"2230":[{"hs4":"0207","name":"Meat & ed offal of poultry, fresh, chill or frozen","v12":30720.0,"yoy":null}]}};
